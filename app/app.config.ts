@@ -13,6 +13,12 @@ const PANEL = 'bg-raised border border-line-accent ring-0'
 // `text-default` won and every label rendered in body color instead of faint.
 const TUI_LABEL = 'text-label font-medium tracking-[0.14em] uppercase text-faint'
 
+// Nuxt UI sizes its own text with Tailwind's default scale (`text-sm` is 14px, a size the type
+// ramp in theme.css does not have, and larger than the page's 13px body). Titles and descriptions
+// inside its components are put back on the ramp with these.
+const TITLE = 'text-prose font-medium'
+const DESCRIPTION = 'text-small'
+
 export default defineAppConfig({
   // The app's accent: one of ACCENT_IDS (shared/utils/themePresets.ts). An app sets its own in
   // its app.config.ts; the reader's dark/paper mode is not set here (useSuiteTheme).
@@ -29,20 +35,46 @@ export default defineAppConfig({
       neutral: 'mist',
       success: 'phosphor'
     },
+    // Notices keep Nuxt UI's tinted variants (their colors are the tokens already); only the
+    // density and the type sizes change.
+    alert: { slots: { root: 'p-3 gap-2.5', title: TITLE, description: `${DESCRIPTION} opacity-100`, icon: 'size-4 mt-0.5' } },
     contextMenu: { slots: { content: PANEL } },
     // Menus read at 12px across the suite; the md size's text-sm lives in the size variant.
     dropdownMenu: { slots: { content: PANEL }, variants: { size: { md: { item: 'text-small' } } } },
     // Every form label is the uppercase TUI label.
     formField: { slots: { label: TUI_LABEL } },
     input: { variants: { variant: { outline: FIELD_OUTLINE } } },
-    inputMenu: { slots: { content: PANEL }, variants: { variant: { outline: FIELD_OUTLINE } } },
+    // Its options read at 12px, like the other menus.
+    inputMenu: {
+      slots: { content: PANEL },
+      variants: {
+        variant: { outline: FIELD_OUTLINE },
+        size: { md: { item: 'text-small', empty: 'text-small' }, lg: { item: 'text-small', empty: 'text-small' } }
+      }
+    },
     inputNumber: { variants: { variant: { outline: FIELD_OUTLINE } } },
     // The modal's ring comes from its `fullscreen: false` variant, which lands after the slot
     // classes, so `ring-0` has to be restated there or the variant's `ring` would win.
-    modal: { slots: { content: PANEL }, variants: { fullscreen: { false: { content: 'ring-0' } } } },
+    modal: { slots: { content: PANEL, description: DESCRIPTION }, variants: { fullscreen: { false: { content: 'ring-0' } } } },
     popover: { slots: { content: PANEL } },
     select: { slots: { content: PANEL }, variants: { variant: { outline: FIELD_OUTLINE } } },
     selectMenu: { slots: { content: PANEL }, variants: { variant: { outline: FIELD_OUTLINE } } },
+    // A slideover is a floating panel too. Its ring and shadow come in at `sm`, so they are
+    // turned off there; the accent border is drawn on the edge that faces the page only.
+    slideover: {
+      slots: { content: 'bg-raised divide-line sm:ring-0 sm:shadow-(--panel-shadow)', title: TITLE, description: DESCRIPTION },
+      variants: {
+        side: {
+          top: { content: 'border-b border-line-accent' },
+          right: { content: 'border-l border-line-accent' },
+          bottom: { content: 'border-t border-line-accent' },
+          left: { content: 'border-r border-line-accent' }
+        }
+      }
+    },
+    // Square, like everything else: Nuxt UI rounds the track and the thumb with `rounded-full`,
+    // which the theme's zero radius does not reach.
+    slider: { slots: { track: 'rounded-none bg-line-accent', range: 'rounded-none', thumb: 'rounded-none' } },
     // Terminal tables: TUI-label headers, compact 12.5px rows, zebra striping on the inset surface.
     table: {
       slots: {
@@ -53,6 +85,15 @@ export default defineAppConfig({
       },
       variants: { sticky: { true: { thead: 'bg-inset backdrop-blur-none' } } }
     },
-    textarea: { variants: { variant: { outline: FIELD_OUTLINE } } }
+    textarea: { variants: { variant: { outline: FIELD_OUTLINE } } },
+    toast: { slots: { root: `${PANEL} p-3 shadow-(--panel-shadow)`, title: `${TITLE} text-hi`, description: DESCRIPTION, icon: 'size-4 mt-0.5' } },
+    // Nuxt UI fixes a tooltip at one 24px line and cuts its text with an ellipsis. In a mono face
+    // a sentence is wider than a phone, so here it wraps instead, inside the viewport.
+    tooltip: {
+      slots: {
+        content: `${PANEL} h-auto max-w-[min(24rem,calc(100vw-1rem))] text-meta text-body shadow-(--panel-shadow)`,
+        text: 'text-clip whitespace-normal'
+      }
+    }
   }
 })

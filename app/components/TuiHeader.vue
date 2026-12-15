@@ -10,11 +10,14 @@
          that hides, does not shrink by itself. -->
     <span class="min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap">┌ <slot name="label">{{ label }}</slot>{{ !fill && dashes ? ` ${'─'.repeat(dashes)}` : '' }}</span>
     <!-- `fill`: the rule runs to the right edge (or to the slot) whatever the panel's width — a
-         long run of the same glyph, clipped. Decorative, so hidden from assistive tech. -->
+         long run of the same glyph, clipped. Decorative, so hidden from assistive tech. `w-0`:
+         the run is 240 glyphs long, and without a width of its own that length is what the header
+         reports as its smallest size. A parent that sizes itself to its content (an `auto` grid
+         track, a shrink-to-fit box) then grew to fit it and pushed the page sideways on a phone. -->
     <span
       v-if="fill"
       aria-hidden="true"
-      class="flex-1 min-w-[2ch] -ml-1.5 overflow-hidden whitespace-nowrap"
+      class="flex-1 w-0 min-w-[2ch] -ml-1.5 overflow-hidden whitespace-nowrap"
     >{{ RULE }}</span>
     <span
       v-if="$slots.default"
