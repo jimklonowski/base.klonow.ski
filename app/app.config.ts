@@ -1,0 +1,58 @@
+// Nuxt UI's `outline` fields default to `bg-default`, which is the same near-black as the
+// page — so a field only became visible on hover. Giving them the raised surface makes them
+// read as wells; the brighter ring comes from --ui-border-accented in theme.css.
+const FIELD_OUTLINE = 'text-highlighted bg-raised ring ring-inset ring-accented'
+
+// Every floating panel (modals, menus, popovers, select dropdowns) is the raised surface with
+// the accent border. Nuxt UI's default is `bg-default`, the page's own near-black, plus a soft
+// ring, so an open menu barely separated from the page behind it.
+const PANEL = 'bg-raised border border-line-accent ring-0'
+
+// The .tui-label look (theme.css) spelled out as utilities for component themes. The class itself
+// sits in the components layer, so the theme's own utilities outrank it: on form labels Nuxt UI's
+// `text-default` won and every label rendered in body color instead of faint.
+const TUI_LABEL = 'text-label font-medium tracking-[0.14em] uppercase text-faint'
+
+export default defineAppConfig({
+  // The app's accent: one of ACCENT_IDS (shared/utils/themePresets.ts). An app sets its own in
+  // its app.config.ts; the reader's dark/paper mode is not set here (useSuiteTheme).
+  suite: {
+    accent: 'phosphor'
+  },
+  ui: {
+    // `phosphor` is the accent's scale whatever the accent is: every preset redefines its steps.
+    colors: {
+      primary: 'phosphor',
+      secondary: 'indigo',
+      warning: 'amber',
+      error: 'red',
+      neutral: 'mist',
+      success: 'phosphor'
+    },
+    contextMenu: { slots: { content: PANEL } },
+    // Menus read at 12px across the suite; the md size's text-sm lives in the size variant.
+    dropdownMenu: { slots: { content: PANEL }, variants: { size: { md: { item: 'text-small' } } } },
+    // Every form label is the uppercase TUI label.
+    formField: { slots: { label: TUI_LABEL } },
+    input: { variants: { variant: { outline: FIELD_OUTLINE } } },
+    inputMenu: { slots: { content: PANEL }, variants: { variant: { outline: FIELD_OUTLINE } } },
+    inputNumber: { variants: { variant: { outline: FIELD_OUTLINE } } },
+    // The modal's ring comes from its `fullscreen: false` variant, which lands after the slot
+    // classes, so `ring-0` has to be restated there or the variant's `ring` would win.
+    modal: { slots: { content: PANEL }, variants: { fullscreen: { false: { content: 'ring-0' } } } },
+    popover: { slots: { content: PANEL } },
+    select: { slots: { content: PANEL }, variants: { variant: { outline: FIELD_OUTLINE } } },
+    selectMenu: { slots: { content: PANEL }, variants: { variant: { outline: FIELD_OUTLINE } } },
+    // Terminal tables: TUI-label headers, compact 12.5px rows, zebra striping on the inset surface.
+    table: {
+      slots: {
+        th: `px-2.5 py-1.5 text-start ${TUI_LABEL} [&:has([role=checkbox])]:pe-0`,
+        td: 'px-2.5 py-1.5 text-row text-body whitespace-nowrap [&:has([role=checkbox])]:pe-0',
+        tbody: 'divide-y divide-line-soft [&>tr:nth-child(even)]:bg-inset',
+        separator: 'bg-line'
+      },
+      variants: { sticky: { true: { thead: 'bg-inset backdrop-blur-none' } } }
+    },
+    textarea: { variants: { variant: { outline: FIELD_OUTLINE } } }
+  }
+})

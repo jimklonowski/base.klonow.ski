@@ -1,0 +1,356 @@
+/* The suite's terminal theme. An app's own stylesheet pulls it in after Tailwind and Nuxt UI:
+
+     @import "tailwindcss";
+     @import "@nuxt/ui";
+     @import "@klonowski/base/theme.css";
+
+   It has to be imported rather than added by the layer's config: the tokens below are Tailwind
+   `@theme` declarations, and those only make utilities in the stylesheet that imports Tailwind.
+   Carried over from jim.klonow.ski's app/assets/css/main.css. */
+
+/* Tailwind scans the app it runs in by itself; the layer's own components live elsewhere and are
+   named here (the path is this file's, so it holds wherever the app is). */
+@source "../../";
+
+/* The other presets: one block per accent and mode, redefining the color tokens below.
+   Generated from shared/utils/themePresets.ts (`pnpm theme:css`), never edited by hand. */
+@import "./themes.css";
+
+/* ── Phosphor Terminal design tokens ─────────────────────────────────────────
+   Dark terminal system: near-black tinted surfaces, one phosphor accent, monospace everywhere,
+   no rounded corners.
+
+   These are the DEFAULT preset (phosphor, dark). shared/utils/themePresets.ts holds a copy as data
+   (tests pin the two equal) and derives the other presets from it; SuiteApp puts the app's accent
+   and the reader's mode on <html data-accent data-mode>. Keep every color a token — a literal
+   anywhere else is a color the presets can't reach. */
+@theme static {
+  /* JetBrains Mono is the base face; Departure Mono is display/numbers only. */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --font-sans: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --font-serif: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --font-display: 'Departure Mono', 'JetBrains Mono', monospace;
+}
+
+/* Type ramp. Every font size in the suite is one of these (`text-label` etc. — Tailwind makes the
+   utilities from the --text-* namespace), each a multiple of --type-scale (`:root` below holds the
+   default 1; an app may offer a size setting by redefining it). The reading ramp scales 1:1; the
+   display figures, which sit in nowrap tiles and fixed columns, at half rate through
+   --type-scale-display. The 0.5px steps are deliberate: the 3px band from label to prose is where
+   this design lives.
+
+   `inline` matters: the utilities carry the calc() itself, so var(--type-scale) resolves on the
+   element that uses it rather than once on :root. */
+@theme static inline {
+  --text-nano: calc(9.5px * var(--type-scale));
+  --text-micro: calc(10px * var(--type-scale));
+  --text-label: calc(10.5px * var(--type-scale));
+  --text-meta: calc(11px * var(--type-scale));
+  --text-small: calc(12px * var(--type-scale));
+  --text-row: calc(12.5px * var(--type-scale));
+  --text-prose: calc(13px * var(--type-scale));
+  /* Display figures (num-display numbers, headings). */
+  --text-title: calc(15px * var(--type-scale-display));
+  --text-stat: calc(17px * var(--type-scale-display));
+  --text-head: calc(19px * var(--type-scale-display));
+  --text-figure: calc(22px * var(--type-scale-display));
+  --text-hero: calc(24px * var(--type-scale-display));
+  --text-tile: calc(26px * var(--type-scale-display));
+  --text-display: calc(28px * var(--type-scale-display));
+  --text-big: calc(32px * var(--type-scale-display));
+  --text-giant: calc(44px * var(--type-scale-display));
+}
+
+@theme static {
+  /* Surfaces */
+  --color-bg: #070a09;
+  --color-raised: #0d1310;
+  --color-inset: #0a0f0c;
+  --color-status: #090d0b;
+  --color-nav-active: #12211a;
+  /* Row hover on clickable list rows. */
+  --color-row-hover: #101a15;
+
+  /* Borders */
+  --color-line: #1a2620;
+  --color-line-soft: #16211b;
+  --color-line-accent: #24382f;
+  --color-line-input: #1e2d26;
+  /* Form-field border. Brighter than the panel borders on purpose: an input has to read as
+     an input on a near-black page, where --color-line-accent alone all but vanishes. */
+  --color-line-field: #33503f;
+  /* Hairline between rows inside a list, dimmer than --color-line-soft so rows don't box. */
+  --color-line-row: #10160f;
+
+  /* Status colors */
+  --color-accent: #2ce8a4;
+  --color-accent-hover: #7df0c9;
+  /* Accent-tinted fills: the .tui-btn-accent face and its hover. */
+  --color-accent-bg: #0f2418;
+  --color-accent-bg-hover: #173125;
+  --color-warn: #e8b34b;
+  --color-danger: #e86a5e;
+  /* Between warn and danger. */
+  --color-ember: #e8834b;
+  /* A value with nothing to judge it by; also chart axis labels. */
+  --color-mark: #5d7a6d;
+
+  /* Range bands: the range to be inside, and the wider one around it. */
+  --color-band: #1e3a2e;
+  --color-band-outer: #152b21;
+
+  /* Text ramp. `faint` carries real content (every .tui-label section header, at 10.5px) and is
+     held to the 4.5:1 AA floor against --color-bg; `ghost` is only ever rules, separators and
+     disabled text — never words. */
+  --color-hi: #e6f2ec;
+  --color-body: #c7d4cd;
+  --color-dim: #a7bcb0;
+  /* Between dim and faint: Nuxt UI's `text-muted`, the label/secondary colour on its form controls. */
+  --color-muted: #7a9688;
+  --color-faint: #62806f;
+  --color-ghost: #4a6357;
+  /* Idle nav links: between faint and dim, so the active link's accent carries the row. */
+  --color-nav-idle: #6b8578;
+
+  /* The darkest and lightest inks on the page, whichever way up it is (pixel sprites, canvas). */
+  --color-pupil: #070a09;
+  --color-glint: #e6f2ec;
+
+  /* The accent's scale, so Nuxt UI's `primary` alias resolves to it. Named for the default
+     accent; every preset redefines all eleven steps. */
+  --color-phosphor-50: #eafff7;
+  --color-phosphor-100: #c8ffe9;
+  --color-phosphor-200: #9bf8d8;
+  --color-phosphor-300: #7df0c9;
+  --color-phosphor-400: #2ce8a4;
+  --color-phosphor-500: #1fce8f;
+  --color-phosphor-600: #17a674;
+  --color-phosphor-700: #147f5b;
+  --color-phosphor-800: #135f46;
+  --color-phosphor-900: #114d3a;
+  --color-phosphor-950: #062a1f;
+
+  /* The page's widest container (--ui-container below). */
+  --container-12xl: 120rem;
+}
+
+/* Nuxt UI semantic tokens → the palette tokens. The same map applies in both color modes, so a
+   preset swap flows through the vars. `[data-accent]` is in the list so that an element wearing
+   another app's accent (a portal card) resolves the map against its own tokens: a var() here is
+   substituted on the element that declares it, not where it is used. */
+:root, .dark, [data-accent] {
+  --ui-container: var(--container-12xl);
+  --ui-radius: 0px;
+
+  --ui-bg: var(--color-bg);
+  --ui-bg-muted: var(--color-inset);
+  --ui-bg-elevated: var(--color-raised);
+  --ui-bg-accented: var(--color-nav-active);
+  --ui-bg-inverted: var(--color-hi);
+
+  --ui-text-dimmed: var(--color-faint);
+  --ui-text-muted: var(--color-muted);
+  --ui-text-toned: var(--color-dim);
+  --ui-text: var(--color-body);
+  --ui-text-highlighted: var(--color-hi);
+  --ui-text-inverted: var(--color-bg);
+
+  --ui-border: var(--color-line);
+  --ui-border-muted: var(--color-line-soft);
+  /* Nuxt UI form controls ring on `accented` — point it at the brighter field border. */
+  --ui-border-accented: var(--color-line-field);
+  --ui-border-inverted: var(--color-hi);
+
+  --ui-primary: var(--color-accent);
+  --ui-success: var(--color-accent);
+  --ui-warning: var(--color-warn);
+  --ui-error: var(--color-danger);
+}
+
+/* Native controls and scrollbars follow the reader's mode from the first paint. Nuxt UI sets
+   `color-scheme` from the color-mode class, which is a cookie of the one host and only catches up
+   after mount (SuiteApp) on a reader's first visit to an app; data-mode is right on the server. */
+[data-mode="dark"] {
+  color-scheme: dark;
+}
+[data-mode="paper"] {
+  color-scheme: light;
+}
+
+:root {
+  /* The size setting: an app that offers one redefines --type-scale; the display figures follow
+     at half the rate (1.25 body → 1.125 figures). */
+  --type-scale: 1;
+  --type-scale-display: calc(1 + (var(--type-scale) - 1) * 0.5);
+
+  /* Floating panels: a glow on the dark presets; the paper ones redefine it as a drop shadow in
+     themes.css. Used as `shadow-(--panel-shadow)`. */
+  --panel-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  /* No rounded corners anywhere — tiny status dots opt back in via `rounded-full`. */
+  *, ::before, ::after {
+    border-radius: 0;
+  }
+
+  html {
+    background-color: var(--color-bg);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-body);
+    font-family: var(--font-mono);
+    font-size: var(--text-prose);
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-accent) transparent;
+  }
+}
+
+@layer components {
+  /* TUI section header text: ┌ LABEL ───── (box-drawing fill drawn by TuiHeader.vue) */
+  .tui-label {
+    /* The calc rather than var(--text-label), so the size resolves on the element (see the
+       type ramp's `inline` note); held equal to the token by hand. */
+    font-size: calc(10.5px * var(--type-scale));
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  /* Terminal buttons */
+  .tui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: calc(10.5px * var(--type-scale));
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 12px;
+    border: 1px solid var(--color-line-input);
+    color: var(--color-dim);
+    background: var(--color-raised);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.1s, border-color 0.1s, background-color 0.1s;
+    /* Touch: a long press must not select the label or pop the copy/lookup callout, and a quick
+       double tap must not zoom the page. */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+  .tui-btn:hover {
+    border-color: var(--color-line-accent);
+    color: var(--color-accent);
+  }
+  .tui-btn-accent {
+    border-color: var(--color-line-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-bg);
+  }
+  .tui-btn-accent:hover {
+    background: var(--color-accent-bg-hover);
+  }
+
+  /* On a touch screen a button answers taps from at least 44px each way, drawn no bigger:
+     a pseudo-element takes them. The `tap` utility below, built in. */
+  @media (pointer: coarse) {
+    .tui-btn {
+      position: relative;
+    }
+
+    .tui-btn::after {
+      content: '';
+      position: absolute;
+      top: calc(-1 * var(--tap-y, max(0px, (2.75rem - 100%) / 2)));
+      bottom: calc(-1 * var(--tap-y, max(0px, (2.75rem - 100%) / 2)));
+      left: calc(-1 * var(--tap-l, max(0px, (2.75rem - 100%) / 2)));
+      right: calc(-1 * var(--tap-r, max(0px, (2.75rem - 100%) / 2)));
+    }
+  }
+
+  /* Live/status dot with phosphor glow */
+  .glow-dot {
+    box-shadow: 0 0 8px var(--color-accent);
+  }
+
+  /* Big metric values and wordmarks are always Departure Mono */
+  .num-display {
+    font-family: var(--font-display);
+    color: var(--color-hi);
+  }
+}
+
+/* ── Touch ────────────────────────────────────────────────────────────────────
+   Everything here is keyed on `pointer: coarse`, so nothing changes under a mouse. */
+
+/* A field's text is never under 16px on a touch screen: iOS zooms the whole page into a focused
+   field with smaller text, and leaves it zoomed. Unlayered on purpose: it has to outrank every
+   utility, wherever a field's size came from. `1em` is the parent's size, so a field set in
+   larger text keeps up with it. */
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image']),
+  textarea,
+  select,
+  [contenteditable]:not([contenteditable='false']) {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* `tap`: a control drawn smaller than a fingertip answers taps from a 44px square centred on it,
+   without growing — the dense layout stays as drawn. The area is a pseudo-element. Where 44px
+   would lie over a neighbouring control, the call site says how far it may reach instead:
+   `[--tap-l:0.5rem]` (left), `--tap-r` (right), `--tap-y` (above and below). An area never
+   covers a neighbour's drawn box. */
+@utility tap {
+  @media (pointer: coarse) {
+    &:not(.absolute, .fixed, .sticky) {
+      position: relative;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: calc(-1 * var(--tap-y, max(0px, (2.75rem - 100%) / 2)));
+      bottom: calc(-1 * var(--tap-y, max(0px, (2.75rem - 100%) / 2)));
+      left: calc(-1 * var(--tap-l, max(0px, (2.75rem - 100%) / 2)));
+      right: calc(-1 * var(--tap-r, max(0px, (2.75rem - 100%) / 2)));
+    }
+  }
+}
+
+@keyframes tui-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Nothing here is motion that carries meaning, so honour the OS preference and stop all of it. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* tui-blink's last keyframe is opacity 0, so a cancelled animation would leave the caret
+     invisible rather than steady. */
+  [class*="tui-blink"],
+  .animate-pulse {
+    opacity: 1 !important;
+  }
+}
