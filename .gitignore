@@ -36,3 +36,6 @@ certs/
 
 # Claude Code's per-machine permission list.
 .claude/settings.local.json
+
+# Claude
+CLAUDE.md

@@ -38,6 +38,10 @@ export default defineAppConfig({
     // Notices keep Nuxt UI's tinted variants (their colors are the tokens already); only the
     // density and the type sizes change.
     alert: { slots: { root: 'p-3 gap-2.5', title: TITLE, description: `${DESCRIPTION} opacity-100`, icon: 'size-4 mt-0.5' } },
+    // The page gutter, tighter than Nuxt UI's. Every band of a page takes it (SuiteHeader,
+    // SuiteFooter, the app's own <UContainer>s), so they line up; the width is --ui-container
+    // (theme.css).
+    container: { base: 'px-3.5 sm:px-5 lg:px-5' },
     contextMenu: { slots: { content: PANEL } },
     // Menus read at 12px across the suite; the md size's text-sm lives in the size variant.
     dropdownMenu: { slots: { content: PANEL }, variants: { size: { md: { item: 'text-small' } } } },

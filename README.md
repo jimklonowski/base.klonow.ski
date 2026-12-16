@@ -10,7 +10,7 @@ Install it at a tag (no npm registry involved; pnpm fetches it from GitHub):
 
 ```json
 "dependencies": {
-  "@klonowski/base": "github:jimklonowski/base.klonow.ski#0.1.0",
+  "@klonowski/base": "github:jimklonowski/base.klonow.ski#2026.12.16",
   "@nuxt/ui": "^4.13.2",
   "tailwindcss": "^4.3.5"
 }
@@ -61,8 +61,8 @@ Everything here behaves as if it were in the app, and the app wins wherever the 
 | --- | --- |
 | `nuxt.config.ts` | Nuxt UI, ESLint and VueUse modules; fonts; bundled icons; the `cloudflare_module` preset; the dev server's host and TLS from the environment; lint style |
 | `app/app.config.ts` | Nuxt UI overrides for the terminal look (fields, menus, modals, slideovers, notices, toasts, tooltips, sliders, tables), and `suite.accent` |
-| `app/assets/css/theme.css` | Color tokens, type ramp, `.tui-label`, `.tui-btn`, `.tui-btn-accent`, `.num-display`, `.glow-dot`, the `tap` utility |
-| `app/components` | `SuiteApp`, `SuiteModeToggle`, `SuiteSwitcher`, `TuiHeader`, `TuiTabs` |
+| `app/assets/css/theme.css` | Color tokens, type ramp, `.tui-label`, `.tui-btn`, `.tui-btn-accent`, `.num-display`, `.glow-dot`, the `tap` and `scrollbar-none` utilities |
+| `app/components` | `SuiteApp`, `SuiteHeader`, `SuiteFooter`, `SuiteWordmark`, `SuiteModeToggle`, `SuiteSwitcher`, `TuiHeader`, `TuiTabs` |
 | `app/composables` | `useSuiteTheme()` |
 | `shared/utils` | `SUITE_DOMAIN`, `SUITE_URL`, `suiteHost()`, `suiteUrl()`, the theme presets |
 | `app/error.vue` | The error page, unless the app has its own |
