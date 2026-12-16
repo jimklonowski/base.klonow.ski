@@ -1,12 +1,13 @@
-// Writes app/assets/css/themes.css — one block per accent and mode (shared/utils/themePresets.ts).
+// Writes app/assets/css/themes.css — one block per accent and mode, the text
+// size steps and the print palette (shared/utils/displayCss.ts).
 // Run it as `pnpm theme:css` after editing the presets. The file is committed (Tailwind needs a
 // real file to @import), and tests/theme.test.mjs compares it to the generator, so a stale copy
 // fails `pnpm check` rather than shipping.
 import { readFileSync, writeFileSync } from 'node:fs'
-import { themesCss } from '../shared/utils/themePresets.ts'
+import { displayCss } from '../shared/utils/displayCss.ts'
 
 const target = new URL('../app/assets/css/themes.css', import.meta.url)
-const next = themesCss()
+const next = displayCss()
 
 let current = ''
 try {

@@ -13,7 +13,7 @@
 <script setup lang="ts">
 // The root of every suite app: an app's app.vue is `<SuiteApp><NuxtPage /></SuiteApp>` (with a
 // NuxtLayout inside if it has layouts). It wraps Nuxt UI's <UApp> and puts the theme on <html>.
-const { accent, mode, preset } = useSuiteTheme()
+const { accent, mode, preset, activeScale } = useSuiteTheme()
 
 // Nuxt UI's own internals follow the color-mode module's class rather than our tokens, so it is
 // kept in step with the mode: paper is the light page. (Our --ui-* map in theme.css already
@@ -32,7 +32,8 @@ useNuxtApp().hook('app:mounted', applyScheme)
 useHead({
   htmlAttrs: {
     'data-accent': accent,
-    'data-mode': mode
+    'data-mode': mode,
+    'data-scale': activeScale
   },
   meta: [
     // viewport-fit=cover lets an installed PWA paint behind the iPhone home bar instead of

@@ -1,6 +1,6 @@
 <template>
   <!-- The bottom padding is the phone's home indicator: an installed PWA paints to the edge. -->
-  <footer class="border-t border-line bg-status pb-[env(safe-area-inset-bottom)]">
+  <footer class="border-t border-line bg-status pb-[env(safe-area-inset-bottom)] print:hidden">
     <UContainer class="py-2.5 text-meta text-faint">
       <slot />
     </UContainer>

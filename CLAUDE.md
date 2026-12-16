@@ -18,6 +18,9 @@ one app stays in that app's repository. The list of apps is the portal's
 - Every color is a `--color-*` token. Never write a literal color in a component or class; a
   literal is a color the presets cannot reach.
 - Both modes must work: `dark` (the terminal) and `paper` (light). Check both.
+- Every font size is a `text-*` token of the type ramp (theme.css), or in CSS a
+  `calc(<px> * var(--type-scale))`: the reader's text size (`SuiteSizePicker`) scales them.
+  Never a literal pixel size. Check a layout at the largest size (`xl`) as well.
 - The default preset exists twice: in `app/assets/css/theme.css` and as data in
   `shared/utils/themePresets.ts`. Change both together. `app/assets/css/themes.css` is generated:
   run `pnpm theme:css`, never edit it.
@@ -36,5 +39,5 @@ one app stays in that app's repository. The list of apps is the portal's
 
 ## Git
 
-Git flow: features branch from `develop`, releases are named by version (`0.2.0`) and the tag is
-what apps install. Commit, push, tag or release only when asked.
+Git flow: features branch from `develop`, releases are named by date (`2026.12.16`, then
+`2026.12.16b`) and the tag is what apps install. Commit, push, tag or release only when asked.

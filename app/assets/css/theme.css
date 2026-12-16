@@ -178,8 +178,8 @@
 }
 
 :root {
-  /* The size setting: an app that offers one redefines --type-scale; the display figures follow
-     at half the rate (1.25 body → 1.125 figures). */
+  /* The reader's text size: themes.css redefines --type-scale per html[data-scale] (SuiteSizePicker
+     sets it); the display figures follow at half the rate (1.25 body → 1.125 figures). */
   --type-scale: 1;
   --type-scale-display: calc(1 + (var(--type-scale) - 1) * 0.5);
 
@@ -227,6 +227,25 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-faint);
+  }
+
+  /* Row actions (edit / delete) that fade in when the row (a `group`) is hovered. A touch screen
+     has no hover, so `opacity-0 group-hover:opacity-100` leaves them permanently invisible on a
+     phone. Hide them only where hover actually exists, and always show one that has keyboard
+     focus. */
+  .tui-row-action {
+    transition: opacity 150ms;
+  }
+
+  @media (hover: hover) {
+    .tui-row-action {
+      opacity: 0;
+    }
+
+    .group:hover .tui-row-action,
+    .tui-row-action:focus-visible {
+      opacity: 1;
+    }
   }
 
   /* Terminal buttons */
@@ -333,6 +352,27 @@
   }
 }
 
+/* `tap-actions`: on the cluster of small actions that ends a list row ("edit ✕"). Each answers
+   from half the gap around it and a little above and below (rows are stacked, so no more); the
+   last one, at the row's right edge, from the row's padding beside it as well. */
+@utility tap-actions {
+  @media (pointer: coarse) {
+    & > :is(button, a) {
+      position: relative;
+    }
+
+    & > :is(button, a)::after {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * var(--tap-y, 0.3125rem)) -0.25rem;
+    }
+
+    & > :is(button, a):last-child::after {
+      right: -1rem;
+    }
+  }
+}
+
 /* Hides the scrollbar of a strip that scrolls sideways (SuiteHeader's section links) while keeping
    it scrollable. */
 @utility scrollbar-none {
@@ -341,6 +381,34 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* ── Paper ────────────────────────────────────────────────────────────────────
+   The colors are themes.css's closing `@media print` block: the paper preset on a white sheet,
+   whichever mode is on screen. This is the structural half. The suite's own bars (SuiteHeader,
+   SuiteStatusLine, SuiteFooter) leave themselves off the sheet; a table row is never cut in two by
+   a page edge. A page that prints a scroll box opens it itself (`print:overflow-visible`): paper
+   cannot scroll. */
+@media print {
+  tr {
+    break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  /* A page wider than an upright sheet marks itself `print-wide` and the sheet is turned. The
+     name goes on <body>, not on the marked element: a named page ends with its element, and
+     whatever follows it in the document then took a blank upright sheet of its own. Browsers
+     that do not honour a page size (Safari) print it upright. */
+  body:has(.print-wide) {
+    page: wide;
+  }
+}
+
+@page wide {
+  size: landscape;
 }
 
 @keyframes tui-blink {
