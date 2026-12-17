@@ -11,7 +11,7 @@
     <span class="min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap">┌ <slot name="label">{{ label }}</slot>{{ !fill && dashes ? ` ${'─'.repeat(dashes)}` : '' }}</span>
     <!-- `fill`: the rule runs to the right edge (or to the slot) whatever the panel's width — a
          long run of the same glyph, clipped. Decorative, so hidden from assistive tech. `w-0`:
-         the run is 240 glyphs long, and without a width of its own that length is what the header
+         the run is 600 glyphs long, and without a width of its own that length is what the header
          reports as its smallest size. A parent that sizes itself to its content (an `auto` grid
          track, a shrink-to-fit box) then grew to fit it and pushed the page sideways on a phone. -->
     <span
@@ -43,5 +43,8 @@ withDefaults(defineProps<{
   fill: false
 })
 
-const RULE = '─'.repeat(240)
+// Longer than any header is wide. The page's container is 120rem, about 270 of these glyphs at
+// the label's size; 240 fell short of it, and the rule stopped before the right edge on a wide
+// screen. 600 also covers a panel that spans a 4K screen outside the container.
+const RULE = '─'.repeat(600)
 </script>
