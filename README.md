@@ -96,7 +96,7 @@ Two choices make the colors of a page, and a third its text size.
 
 - **Accent** belongs to the app, set in its `app/app.config.ts`:
   `export default defineAppConfig({ suite: { accent: 'ice' } })`. The accents are `phosphor`
-  (green, the default) and `ice` (blue).
+  (green, the default), `ice` (blue) and `amber`.
 - **Mode** belongs to the reader: `dark` (the terminal) or `paper`. It is kept in the
   `suite-mode` cookie for the whole domain, so a choice made in one app holds in all of them.
 - **Size** belongs to the reader too: `s`, `m` (as designed), `l` or `xl`, chosen with the `Aa`

@@ -13,7 +13,7 @@
 import { contrast, hexToOklch, oklchToHex } from './oklch.ts'
 import type { Oklch } from './oklch.ts'
 
-export const ACCENT_IDS = ['phosphor', 'ice'] as const
+export const ACCENT_IDS = ['phosphor', 'ice', 'amber'] as const
 export type AccentId = (typeof ACCENT_IDS)[number]
 export const DEFAULT_ACCENT: AccentId = 'phosphor'
 
@@ -286,11 +286,45 @@ const ICE_PAPER = derive({
   shadow: PAPER_SHADOW
 })
 
+/**
+ * `warn` for the amber presets. The default `warn` is itself an amber (81°, the accent is 76°),
+ * so beside an amber accent it would be the same color with a different meaning. It moves round
+ * to yellow, keeping its lightness and chroma: clear of the accent on one side as `ember` is on
+ * the other. `danger` and `ember` are far enough already and stay as they are.
+ */
+const AMBER_WARN_HUE = 104
+function amberWarn(light: boolean): string {
+  const o = hexToOklch(PHOSPHOR.tokens.warn)
+  // 0.56 is the lightness derive() gives the status trio on paper.
+  return oklchToHex({ L: light ? 0.56 : o.L, C: o.C, h: AMBER_WARN_HUE })
+}
+
+/** Amber phosphor on warm black — the other classic tube. Derived, not yet tuned by eye. */
+const AMBER = derive({
+  id: 'amber',
+  label: 'AMBER',
+  blurb: 'amber on warm black',
+  accent: '#ffb000',
+  tokens: { warn: amberWarn(false) }
+})
+
+/** Amber on paper: the same step of the amber scale that phosphor's paper accent is of its own. */
+const AMBER_PAPER = derive({
+  id: 'amber-paper',
+  label: 'AMBER PAPER',
+  blurb: 'amber on paper',
+  light: true,
+  accent: AMBER.scale[700],
+  shadow: PAPER_SHADOW,
+  tokens: { warn: amberWarn(true) }
+})
+
 /** Every preset, by the two choices that make it. A new accent is a new row here (and in
  * ACCENT_IDS), then `pnpm theme:css`. */
 export const PRESETS: Record<AccentId, Record<ModeId, ThemePreset>> = {
   phosphor: { dark: PHOSPHOR, paper: PHOSPHOR_PAPER },
-  ice: { dark: ICE, paper: ICE_PAPER }
+  ice: { dark: ICE, paper: ICE_PAPER },
+  amber: { dark: AMBER, paper: AMBER_PAPER }
 }
 
 /** A preset as declarations: every color token, the accent scale, the panel shadow. */
