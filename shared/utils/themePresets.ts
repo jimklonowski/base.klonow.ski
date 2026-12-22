@@ -13,7 +13,7 @@
 import { contrast, hexToOklch, oklchToHex } from './oklch.ts'
 import type { Oklch } from './oklch.ts'
 
-export const ACCENT_IDS = ['phosphor', 'ice', 'amber'] as const
+export const ACCENT_IDS = ['phosphor', 'ice', 'amber', 'indigo', 'violet'] as const
 export type AccentId = (typeof ACCENT_IDS)[number]
 export const DEFAULT_ACCENT: AccentId = 'phosphor'
 
@@ -319,12 +319,53 @@ const AMBER_PAPER = derive({
   tokens: { warn: amberWarn(true) }
 })
 
+/** Indigo on blue-black: between ice's blue and violet, 40 degrees of hue from each. As light as
+ * the other accents, and as saturated as a blue-violet that light can be on a screen. Derived, not
+ * yet tuned by eye. */
+const INDIGO = derive({
+  id: 'indigo',
+  label: 'INDIGO',
+  blurb: 'indigo on blue-black',
+  accent: '#9ba9ff'
+})
+
+/** Indigo on paper: the same step of the indigo scale that phosphor's paper accent is of its own. */
+const INDIGO_PAPER = derive({
+  id: 'indigo-paper',
+  label: 'INDIGO PAPER',
+  blurb: 'indigo on paper',
+  light: true,
+  accent: INDIGO.scale[700],
+  shadow: PAPER_SHADOW
+})
+
+/** Violet on plum-black: the purple side of indigo, clear of `danger`'s red on its far side.
+ * Derived, not yet tuned by eye. */
+const VIOLET = derive({
+  id: 'violet',
+  label: 'VIOLET',
+  blurb: 'violet on plum-black',
+  accent: '#cd93ff'
+})
+
+/** Violet on paper: the same step of the violet scale that phosphor's paper accent is of its own. */
+const VIOLET_PAPER = derive({
+  id: 'violet-paper',
+  label: 'VIOLET PAPER',
+  blurb: 'violet on paper',
+  light: true,
+  accent: VIOLET.scale[700],
+  shadow: PAPER_SHADOW
+})
+
 /** Every preset, by the two choices that make it. A new accent is a new row here (and in
  * ACCENT_IDS), then `pnpm theme:css`. */
 export const PRESETS: Record<AccentId, Record<ModeId, ThemePreset>> = {
   phosphor: { dark: PHOSPHOR, paper: PHOSPHOR_PAPER },
   ice: { dark: ICE, paper: ICE_PAPER },
-  amber: { dark: AMBER, paper: AMBER_PAPER }
+  amber: { dark: AMBER, paper: AMBER_PAPER },
+  indigo: { dark: INDIGO, paper: INDIGO_PAPER },
+  violet: { dark: VIOLET, paper: VIOLET_PAPER }
 }
 
 /** A preset as declarations: every color token, the accent scale, the panel shadow. */
