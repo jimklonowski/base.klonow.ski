@@ -13,7 +13,7 @@
 import { contrast, hexToOklch, oklchToHex } from './oklch.ts'
 import type { Oklch } from './oklch.ts'
 
-export const ACCENT_IDS = ['phosphor', 'ice', 'amber', 'indigo', 'violet'] as const
+export const ACCENT_IDS = ['phosphor', 'ice', 'amber', 'indigo', 'violet', 'rose'] as const
 export type AccentId = (typeof ACCENT_IDS)[number]
 export const DEFAULT_ACCENT: AccentId = 'phosphor'
 
@@ -358,6 +358,33 @@ const VIOLET_PAPER = derive({
   shadow: PAPER_SHADOW
 })
 
+/** The surface hue under rose: a warm sepia, so its pages are brown-black and cream. */
+const ROSE_TINT = '#d5b993'
+
+/** Rose on brown-black: rubric red, the ink of old register headings, for family.klonow.ski. The
+ * one accent with a second hue under it (`tint`): rose surfaces would be pink, and the page is
+ * meant to read as old paper. At 5 degrees it is clear of `danger` (28) by more than the 18 the
+ * tests ask for. Derived, not yet tuned by eye. */
+const ROSE = derive({
+  id: 'rose',
+  label: 'ROSE',
+  blurb: 'rose on brown-black',
+  accent: '#fc9eb4',
+  tint: ROSE_TINT
+})
+
+/** Rose on paper: a wine red picked by hand. The scale's 700 step, which the other paper presets
+ * take, has lost too much chroma at this hue and reads as a dusty mauve. */
+const ROSE_PAPER = derive({
+  id: 'rose-paper',
+  label: 'ROSE PAPER',
+  blurb: 'wine red on cream paper',
+  light: true,
+  accent: '#90314e',
+  tint: ROSE_TINT,
+  shadow: PAPER_SHADOW
+})
+
 /** Every preset, by the two choices that make it. A new accent is a new row here (and in
  * ACCENT_IDS), then `pnpm theme:css`. */
 export const PRESETS: Record<AccentId, Record<ModeId, ThemePreset>> = {
@@ -365,7 +392,8 @@ export const PRESETS: Record<AccentId, Record<ModeId, ThemePreset>> = {
   ice: { dark: ICE, paper: ICE_PAPER },
   amber: { dark: AMBER, paper: AMBER_PAPER },
   indigo: { dark: INDIGO, paper: INDIGO_PAPER },
-  violet: { dark: VIOLET, paper: VIOLET_PAPER }
+  violet: { dark: VIOLET, paper: VIOLET_PAPER },
+  rose: { dark: ROSE, paper: ROSE_PAPER }
 }
 
 /** A preset as declarations: every color token, the accent scale, the panel shadow. */
