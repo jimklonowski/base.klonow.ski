@@ -285,6 +285,23 @@
     background: var(--color-accent-bg-hover);
   }
 
+  /* A chip: a word or two set off from the line it sits in (a tag, a count, "primary source").
+     Outlined; `.tui-chip-fill` is the tinted face, for the one chip a row is read for. It takes
+     the size, case and spacing of the text around it, so it sits in a label line or in prose;
+     never broken across two lines. First drawn by hand in jim.klonow.ski and news.klonow.ski. */
+  .tui-chip {
+    display: inline-block;
+    padding: 0 0.25rem;
+    border: 1px solid var(--color-line-accent);
+    color: var(--color-accent);
+    white-space: nowrap;
+  }
+  .tui-chip-fill {
+    border-color: transparent;
+    background: var(--color-accent-bg);
+    font-weight: 500;
+  }
+
   /* On a touch screen a button answers taps from at least 44px each way, drawn no bigger:
      a pseudo-element takes them. The `tap` utility below, built in. */
   @media (pointer: coarse) {

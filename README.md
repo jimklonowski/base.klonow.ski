@@ -61,7 +61,7 @@ Everything here behaves as if it were in the app, and the app wins wherever the 
 | --- | --- |
 | `nuxt.config.ts` | Nuxt UI, ESLint and VueUse modules; fonts; bundled icons; the `cloudflare_module` preset; the dev server's host and TLS from the environment; lint style |
 | `app/app.config.ts` | Nuxt UI overrides for the terminal look (fields, menus, modals, slideovers, notices, toasts, tooltips, sliders, tables), and `suite.accent` |
-| `app/assets/css/theme.css` | Color tokens, type ramp, `.tui-label`, `.tui-btn`, `.tui-btn-accent`, `.tui-row-action`, `.num-display`, `.glow-dot`, the `tap`, `tap-actions` and `scrollbar-none` utilities, the touch and print rules |
+| `app/assets/css/theme.css` | Color tokens, type ramp, `.tui-label`, `.tui-btn`, `.tui-btn-accent`, `.tui-chip`, `.tui-chip-fill`, `.tui-row-action`, `.num-display`, `.glow-dot`, the `tap`, `tap-actions` and `scrollbar-none` utilities, the touch and print rules |
 | `app/components` | The shell: `SuiteApp`, `SuiteHeader`, `SuiteStatusLine`, `SuiteFooter`, `SuiteWordmark`, `SuiteModeToggle`, `SuiteSizePicker`, `SuiteSwitcher`. The terminal pieces: `TuiHeader`, `TuiTabs`, `TuiToggle`, `TuiPager`, `TuiDataState`, `TapNote` |
 | `app/composables` | `useSuiteTheme()`, `useSuiteCard()` |
 | `shared/utils` | `SUITE_DOMAIN`, `SUITE_URL`, `suiteHost()`, `suiteUrl()`, the theme presets, the text size steps, the color math (`oklch.ts`), the `SuiteCard` type |
