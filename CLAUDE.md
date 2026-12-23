@@ -28,6 +28,9 @@ one app stays in that app's repository. The list of apps is the portal's
   `.num-display` / `font-display`). No rounded corners.
 - Files in `shared/utils` and `scripts` are loaded by plain node in tests: relative imports with
   the `.ts` extension, no Nuxt auto-imports.
+- `scripts/suite-card.mjs` (`@klonowski/base/card`) is run by apps from `node_modules`, where
+  node does not strip types: it stays plain JavaScript and imports no `.ts` file of this package.
+  `fontkit` and `sharp` are optional peers, not dependencies.
 - No `postinstall` or `prepare` script: pnpm would try to run it inside every app that installs
   this package.
 

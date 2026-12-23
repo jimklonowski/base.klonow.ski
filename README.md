@@ -63,10 +63,11 @@ Everything here behaves as if it were in the app, and the app wins wherever the 
 | `app/app.config.ts` | Nuxt UI overrides for the terminal look (fields, menus, modals, slideovers, notices, toasts, tooltips, sliders, tables), and `suite.accent` |
 | `app/assets/css/theme.css` | Color tokens, type ramp, `.tui-label`, `.tui-btn`, `.tui-btn-accent`, `.tui-row-action`, `.num-display`, `.glow-dot`, the `tap`, `tap-actions` and `scrollbar-none` utilities, the touch and print rules |
 | `app/components` | The shell: `SuiteApp`, `SuiteHeader`, `SuiteStatusLine`, `SuiteFooter`, `SuiteWordmark`, `SuiteModeToggle`, `SuiteSizePicker`, `SuiteSwitcher`. The terminal pieces: `TuiHeader`, `TuiTabs`, `TuiToggle`, `TuiPager`, `TuiDataState`, `TapNote` |
-| `app/composables` | `useSuiteTheme()` |
-| `shared/utils` | `SUITE_DOMAIN`, `SUITE_URL`, `suiteHost()`, `suiteUrl()`, the theme presets, the text size steps, the color math (`oklch.ts`) |
+| `app/composables` | `useSuiteTheme()`, `useSuiteCard()` |
+| `shared/utils` | `SUITE_DOMAIN`, `SUITE_URL`, `suiteHost()`, `suiteUrl()`, the theme presets, the text size steps, the color math (`oklch.ts`), the `SuiteCard` type |
 | `app/error.vue` | The error page, unless the app has its own |
 | `public/` | Departure Mono |
+| `@klonowski/base/card` | The link-preview picture, for a script of the app's (see Link previews) |
 
 ## The page's bars
 
@@ -114,6 +115,55 @@ app's colors.
 
 The presets are data in `shared/utils/themePresets.ts`. To add an accent: add it there, run
 `pnpm theme:css`, and `pnpm check` holds every preset to its contrast floor.
+
+## Link previews
+
+A link sent in a message shows a card: a title, a line of description and a picture. Two parts
+make one, and an app uses both or neither.
+
+**The tags.** `useSuiteCard()`, called once in `app/app.vue` with a getter that answers the
+current route's card:
+
+```ts
+const route = useRoute()
+useSuiteCard(() => ({
+  title: 'Forecast · weather.klonow.ski',
+  description: 'The week ahead, hour by hour.',
+  image: `/og${route.path === '/' ? '/home' : route.path}.png`
+}))
+```
+
+It sets the page's title and description, and the `og:` and `twitter:` tags with the picture's
+address made absolute. Whether a page may be indexed is the app's own to say.
+
+**The pictures.** PNGs of 1200 by 630 in the app's `public/`, drawn by a script of the app's with
+`@klonowski/base/card` and committed. The module gives the frame every app's card shares (the
+page color, a hairline, the app's name as the header sets it, a line at the foot) and the tools
+to draw the rest: the theme's colors, text set as outlines, and the PNG.
+
+```js
+// scripts/make-og.mjs, run as `node scripts/make-og.mjs`
+import { CARD_LEFT, openFont, setText, suiteCard, suiteColors, suiteMono, writeCard } from '@klonowski/base/card'
+
+const color = suiteColors('ice')                    // or suiteColors('ice', 'paper')
+const body = setText(suiteMono(), 'Forecast', { x: CARD_LEFT, y: 350, size: 88, fill: color('hi') })
+const svg = suiteCard({ name: 'weather', color, foot: 'The week ahead', body })
+await writeCard(svg, new URL('../public/og/forecast.png', import.meta.url))
+```
+
+`body` is any svg: it is drawn over the page color and under the name and the foot. `setText`
+refuses a letter its font lacks. Also there: `measure` and `fitSize` (to fit a title to a
+column), `openFont` (a font of the app's own), `mix` (CSS's `color-mix(in oklab, ...)`) and
+`cssColors` (the `--color-*` tokens of the app's own stylesheet).
+
+The app that draws pictures installs `fontkit` and `sharp` as dev dependencies; they are optional
+peers here, so an app without cards carries neither. Run the script again after a release of
+this package that changes the app's accent colors: the pictures are files, and do not follow the
+theme by themselves.
+
+The module is plain JavaScript and reads the colors back from `themes.css`, because an app runs
+it from `node_modules`, where node does not strip types. `tests/card.test.mjs` holds what it
+reads equal to the presets.
 
 ## Working on it
 

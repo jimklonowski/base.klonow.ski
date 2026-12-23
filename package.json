@@ -8,7 +8,8 @@
   "main": "./nuxt.config.ts",
   "exports": {
     ".": "./nuxt.config.ts",
-    "./theme.css": "./app/assets/css/theme.css"
+    "./theme.css": "./app/assets/css/theme.css",
+    "./card": "./scripts/suite-card.mjs"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0"
@@ -31,13 +32,25 @@
     "tailwindcss": "^4.3.5"
   },
   "peerDependencies": {
+    "fontkit": "^3.1.1",
     "nuxt": "^4.7.0",
+    "sharp": "^0.35.5",
     "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "fontkit": {
+      "optional": true
+    },
+    "sharp": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
+    "fontkit": "3.1.1",
     "nuxt": "4.7.1",
+    "sharp": "0.35.5",
     "typescript": "^6.0.3",
     "vue": "3.5.47",
     "vue-tsc": "^3.4.4"
