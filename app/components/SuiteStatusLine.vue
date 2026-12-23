@@ -1,8 +1,12 @@
 <template>
   <!-- Wraps on a narrow screen rather than scrolling sideways: on a phone the tail of a scrolling
-       bar was simply unreachable. Left off a printed page (theme.css, Paper). -->
-  <div class="border-b border-line bg-status print:hidden">
-    <UContainer class="flex min-h-7.5 flex-wrap items-center gap-x-4 gap-y-0.5 py-1 text-label tracking-[0.06em] text-muted uppercase sm:gap-x-5">
+       bar was simply unreachable. Left off a printed page (theme.css, Paper).
+
+       The type (size, color, case) is set on this plain element, not on the UContainer: Nuxt UI
+       merges a component's classes, and its merge takes `text-label` for a color, so beside
+       `text-muted` the size was dropped and the bar drew at the body size. -->
+  <div class="border-b border-line bg-status text-label tracking-[0.06em] text-muted uppercase print:hidden">
+    <UContainer class="flex min-h-7.5 flex-wrap items-center gap-x-4 gap-y-0.5 py-1 sm:gap-x-5">
       <slot />
     </UContainer>
   </div>

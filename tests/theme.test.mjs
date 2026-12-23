@@ -2,7 +2,7 @@
 // (what scripts read), and themes.css (generated from PRESETS). And every preset has to be
 // readable: the text ramp and the accent are held to WCAG AA on the page and the raised surface.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { contrast, hexToOklch, hueDistance, luminance, oklchToHex } from '../shared/utils/oklch.ts'
 import { displayCss } from '../shared/utils/displayCss.ts'
@@ -91,6 +91,24 @@ test('theme.css declares the type ramp, every size a multiple of the scale', () 
   assert.match(theme, /\.tui-btn\s*\{[^}]*font-size:\s*calc\(10\.5px \* var\(--type-scale\)\)/, '.tui-btn is the label size')
   // No ramp name doubles as a color, or `text-<name>` would be ambiguous.
   for (const name of Object.keys(RAMP)) assert.ok(!colorNames.includes(name), `--color-${name} exists; text-${name} would be ambiguous`)
+})
+
+// Nuxt UI runs the class of one of its components through tailwind-merge, which does not know the
+// ramp: it files `text-label` with the text colors and keeps only the last of them, so
+// `<UContainer class="text-label text-muted">` rendered with no size at all (the status line and
+// the footer drew at the 13px body size). A ramp size goes on a plain element instead.
+test('no Nuxt UI component is handed a ramp size in its class', () => {
+  const size = new RegExp(`(?<![\\w:-])text-(${Object.keys(RAMP).join('|')})(?![\\w-])`)
+  const offenders = []
+  for (const file of readdirSync(new URL('../app/components/', import.meta.url)).filter(f => f.endsWith('.vue'))) {
+    const template = read(`../app/components/${file}`).split('<script')[0]
+    for (const [tag, name] of template.matchAll(/<(U[A-Z]\w*)\b[^>]*>/g)) {
+      const cls = tag.match(/(?<![\w:-])class="([^"]*)"/)?.[1] ?? ''
+      const hit = cls.match(size)
+      if (hit) offenders.push(`${file}: <${name}> ${hit[0]}`)
+    }
+  }
+  assert.deepEqual(offenders, [], `set the size on a plain element:\n${offenders.join('\n')}`)
 })
 
 test('the size steps are complete and every non-default one has a block', () => {
