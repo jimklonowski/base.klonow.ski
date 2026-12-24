@@ -65,6 +65,7 @@ Everything here behaves as if it were in the app, and the app wins wherever the 
 | `app/components` | The shell: `SuiteApp`, `SuiteSkipLink`, `SuiteHeader`, `SuiteStatusLine`, `SuiteFooter`, `SuiteWordmark`, `SuiteModeToggle`, `SuiteSizePicker`, `SuiteSwitcher`. The terminal pieces: `TuiHeader`, `TuiTabs`, `TuiToggle`, `TuiPager`, `TuiDataState`, `TapNote` |
 | `app/composables` | `useSuiteTheme()`, `useSuiteCard()`, `useSuiteNow()`, `useSuitePoll()` |
 | `shared/utils` | `SUITE_DOMAIN`, `SUITE_URL`, `suiteHost()`, `suiteUrl()`, the theme presets, the text size steps, the color math (`oklch.ts`), the `SuiteCard` type, `formatAge()`, `formatMinutes()` |
+| `server/worker.ts` | The Worker's entry: the Cloudflare preset's own, plus one correction. A missing build file's 404 goes out as `no-store`, not with the year of `immutable` its path would give it, so a request that lands mid-deploy cannot break the page until a hard reload |
 | `app/error.vue` | The error page, unless the app has its own |
 | `public/` | Departure Mono |
 | `@klonowski/base/card` | The link-preview picture, for a script of the app's (see Link previews) |

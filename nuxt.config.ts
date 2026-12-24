@@ -3,6 +3,8 @@
 //
 // What stays in the app: `compatibilityDate` (it must equal the one in that app's wrangler.jsonc),
 // the app's bindings and route rules, and its `css` entry (see app/assets/css/theme.css).
+import { fileURLToPath } from 'node:url'
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -61,6 +63,18 @@ export default defineNuxtConfig({
     server: {
       // Vite rejects requests for hostnames it does not know; let the custom dev host through.
       allowedHosts: process.env.DEV_HOST ? [process.env.DEV_HOST] : []
+    }
+  },
+
+  hooks: {
+    // A Cloudflare build gets server/worker.ts as the Worker's entry in place of the preset's
+    // own, which it wraps: the 404 for a missing build file must not go out with a year of
+    // `immutable` on it (server/utils/errorCaching.ts). Not in dev, where there is no Worker.
+    'nitro:init'(nitro) {
+      const { dev, static: isStatic, preset, entry } = nitro.options
+      if (dev || isStatic || !entry || !preset.startsWith('cloudflare')) return
+      nitro.options.alias['#suite/preset-entry'] = entry
+      nitro.options.entry = fileURLToPath(new URL('./server/worker.ts', import.meta.url))
     }
   },
 
