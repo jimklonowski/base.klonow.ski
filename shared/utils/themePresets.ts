@@ -329,13 +329,18 @@ const INDIGO = derive({
   accent: '#9ba9ff'
 })
 
-/** Indigo on paper: the same step of the indigo scale that phosphor's paper accent is of its own. */
+/** Indigo on paper: an ink blue picked by hand, at the dark accent's hue. The scale's 700 step,
+ * which the other paper presets take, has a third of this chroma and read as slate: on a page of
+ * blue-greys the accent could not be told from the text. The surfaces, lines and text keep that
+ * step as their hue (`tint`), so the page stays as quiet as it was and only what means "the
+ * accent" (it, its hover, the fills behind it, the bands) takes the color. */
 const INDIGO_PAPER = derive({
   id: 'indigo-paper',
   label: 'INDIGO PAPER',
-  blurb: 'indigo on paper',
+  blurb: 'ink blue on paper',
   light: true,
-  accent: INDIGO.scale[700],
+  accent: '#484dbb',
+  tint: INDIGO.scale[700],
   shadow: PAPER_SHADOW
 })
 
