@@ -60,11 +60,11 @@ Everything here behaves as if it were in the app, and the app wins wherever the 
 | From | What |
 | --- | --- |
 | `nuxt.config.ts` | Nuxt UI, ESLint and VueUse modules; fonts; bundled icons; the `cloudflare_module` preset; the dev server's host and TLS from the environment; lint style |
-| `app/app.config.ts` | Nuxt UI overrides for the terminal look (fields, menus, modals, slideovers, notices, toasts, tooltips, sliders, tables), and `suite.accent` |
-| `app/assets/css/theme.css` | Color tokens, type ramp, `.tui-label`, `.tui-btn`, `.tui-btn-accent`, `.tui-chip`, `.tui-chip-fill`, `.tui-row-action`, `.num-display`, `.glow-dot`, the `tap`, `tap-actions` and `scrollbar-none` utilities, the touch and print rules |
-| `app/components` | The shell: `SuiteApp`, `SuiteHeader`, `SuiteStatusLine`, `SuiteFooter`, `SuiteWordmark`, `SuiteModeToggle`, `SuiteSizePicker`, `SuiteSwitcher`. The terminal pieces: `TuiHeader`, `TuiTabs`, `TuiToggle`, `TuiPager`, `TuiDataState`, `TapNote` |
-| `app/composables` | `useSuiteTheme()`, `useSuiteCard()` |
-| `shared/utils` | `SUITE_DOMAIN`, `SUITE_URL`, `suiteHost()`, `suiteUrl()`, the theme presets, the text size steps, the color math (`oklch.ts`), the `SuiteCard` type |
+| `app/app.config.ts` | Nuxt UI overrides for the terminal look (fields, menus, modals, slideovers, notices, toasts, tooltips, sliders, tables, charts), and `suite.accent` |
+| `app/assets/css/theme.css` | Color tokens, type ramp, `.tui-label`, `.tui-btn`, `.tui-btn-accent`, `.tui-chip`, `.tui-chip-fill`, `.tui-row-action`, `.num-display`, `.glow-dot`, `.chart-touch`, the `tap`, `tap-actions` and `scrollbar-none` utilities, the chart colors, the touch and print rules |
+| `app/components` | The shell: `SuiteApp`, `SuiteSkipLink`, `SuiteHeader`, `SuiteStatusLine`, `SuiteFooter`, `SuiteWordmark`, `SuiteModeToggle`, `SuiteSizePicker`, `SuiteSwitcher`. The terminal pieces: `TuiHeader`, `TuiTabs`, `TuiToggle`, `TuiPager`, `TuiDataState`, `TapNote` |
+| `app/composables` | `useSuiteTheme()`, `useSuiteCard()`, `useSuiteNow()`, `useSuitePoll()` |
+| `shared/utils` | `SUITE_DOMAIN`, `SUITE_URL`, `suiteHost()`, `suiteUrl()`, the theme presets, the text size steps, the color math (`oklch.ts`), the `SuiteCard` type, `formatAge()`, `formatMinutes()` |
 | `app/error.vue` | The error page, unless the app has its own |
 | `public/` | Departure Mono |
 | `@klonowski/base/card` | The link-preview picture, for a script of the app's (see Link previews) |
@@ -91,6 +91,16 @@ The bars are as wide as `--ui-container` (120rem). An app whose pages run the fu
 window sets `--ui-container: 100%` in its stylesheet, under the selector `:root, .dark,
 [data-accent]`.
 
+`SuiteSkipLink` goes first in the layout, before the header: a keyboard reader's way past the
+bar to the page. It is out of sight until the Tab key lands on it, and points at `#main` (or
+the id given as `target`), which the layout puts on its `<main>`:
+
+```vue
+<SuiteSkipLink />
+<SuiteHeader name="weather" />
+<main id="main"><slot /></main>
+```
+
 ## Theme
 
 Two choices make the colors of a page, and a third its text size.
@@ -115,6 +125,79 @@ app's colors.
 
 The presets are data in `shared/utils/themePresets.ts`. To add an accent: add it there, run
 `pnpm theme:css`, and `pnpm check` holds every preset to its contrast floor.
+
+## The page's clock
+
+`useSuiteNow()` is the time in milliseconds, as a ref every caller shares. A page that writes an
+age ("9 min ago") or marks "now" counts from it:
+
+```ts
+const now = useSuiteNow()
+const age = computed(() => now.value - fetchedAt)
+```
+
+The server stamps it as it renders and the client keeps that value through hydration, so both
+write the same thing; after that it is the browser's time and ticks every 30 seconds. VueUse's
+`useNow` is not a substitute: it starts from the browser's time, which the server did not have.
+
+Two functions in `shared/utils/time.ts` write what is counted from it, the same way in every
+app. Neither needs a time zone, so they are safe in a server render:
+
+| Function | Writes |
+| --- | --- |
+| `formatAge(at, now)` | How long ago, both in milliseconds: `now`, `14m`, `3h`, `2d` |
+| `formatMinutes(minutes)` | A wait or a span: `45m`, `2h 14m`, `2d 3h` |
+
+```vue
+<span>updated {{ formatAge(fetchedAt, now) }}</span>
+```
+
+A time of day or a date is the app's to write: it depends on whose time zone and which clock
+(12 or 24 hours) the page is in.
+
+## Asking again
+
+`useSuitePoll(run, intervalMs)` repeats a request while the tab is the one being looked at. A
+tab in the background asks for nothing; when the reader comes back it catches up at once if a
+turn was missed, and otherwise waits for the next one.
+
+```ts
+const { data, refresh } = useFetch('/api/quotes')
+useSuitePoll(refresh, 15_000)
+```
+
+The first load is the caller's own; this only repeats it, in the browser. Call it in a
+component's setup, and in a composable before anything is awaited: it stops with the component.
+
+## Charts
+
+A chart is Nuxt UI's `<UChart>`, which draws with TanStack Charts and renders on the server.
+The library is an optional peer of Nuxt UI, so an app that draws a chart installs it:
+`pnpm add @tanstack/charts`. The layer gives every chart the terminal look:
+
+- **Axes and grid.** Labels are in the mark color at the micro size, so they follow the
+  reader's text size; grid lines and axis lines use the line tokens.
+- **Series colors.** A series that names no color is painted from `--ui-chart-1` to
+  `--ui-chart-6`: accent, warn, danger, ember, then two grays. A series whose color means
+  something names its token (`stroke: 'var(--color-warn)'`). An app with series colors of its
+  own restates the list in its stylesheet, under the selector `:root, .dark, [data-accent]`.
+- **Tooltip.** The tooltip's container is transparent and unpadded. The chart's `#tooltip`
+  slot paints the panel, so the panel is as wide as its rows:
+
+  ```vue
+  <UChart :definition="definition" :height="240" :ui="{ root: 'chart-touch' }">
+    <template #tooltip="{ points }">
+      <div class="border border-line-accent bg-raised px-2.5 py-1.5 text-meta text-body shadow-(--panel-shadow)">
+        ...
+      </div>
+    </template>
+  </UChart>
+  ```
+
+- **Touch.** `chart-touch` on the chart's root lets a finger scrub along the chart without
+  selecting text, and leaves vertical scrolling to the page. The class is not a Tailwind
+  utility, so an app whose lint checks class names adds `'^chart-touch$'` to
+  `ui.eslint.ignore` in its `nuxt.config.ts`.
 
 ## Link previews
 

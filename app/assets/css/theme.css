@@ -165,6 +165,19 @@
   --ui-success: var(--color-accent);
   --ui-warning: var(--color-warn);
   --ui-error: var(--color-danger);
+
+  /* Charts (Nuxt UI's Chart, drawn by TanStack Charts). A series with no color of its own is
+     painted from these, in order: the theme's four hues, then two grays. An app whose series
+     have identities of their own (a second line that must stay blue in every mode) declares
+     tokens for them and restates the list. */
+  --ui-chart-1: var(--color-accent);
+  --ui-chart-2: var(--color-warn);
+  --ui-chart-3: var(--color-danger);
+  --ui-chart-4: var(--color-ember);
+  --ui-chart-5: var(--color-dim);
+  --ui-chart-6: var(--color-mark);
+  /* The inside of the ring drawn on the focused point. */
+  --ts-chart-focus-fill: color-mix(in srgb, var(--color-accent) 6%, transparent);
 }
 
 /* Native controls and scrollbars follow the reader's mode from the first paint. Nuxt UI sets
@@ -328,6 +341,35 @@
   .num-display {
     font-family: var(--font-display);
     color: var(--color-hi);
+  }
+
+  /* ── Charts ───────────────────────────────────────────────────────────────────
+     Nuxt UI's Chart draws an SVG (TanStack Charts) whose sizes and opacities are presentation
+     attributes, which these rules outrank: labels at the micro size, so they follow the reader's
+     text size, in the root's own color at full strength (app.config.ts sets it to the mark
+     color); grid and axis lines in the line tokens. First drawn in jim.klonow.ski. */
+  .ts-chart text {
+    font-size: var(--text-micro);
+    fill-opacity: 1;
+  }
+  .ts-chart__grid line {
+    stroke: var(--color-line-soft);
+    stroke-opacity: 1;
+  }
+  .ts-chart__axes line {
+    stroke: var(--color-line);
+    stroke-opacity: 1;
+  }
+
+  /* A chart is scrubbed with a finger: dragging along the line must move the tooltip, not start
+     a text selection or the copy/look-up callout (the tooltip lives inside the chart's root, so
+     it is covered too). pan-y leaves vertical page scrolling to the browser and hands horizontal
+     drags to the chart. Put it on the chart's root: `:ui="{ root: 'chart-touch' }"`. */
+  .chart-touch {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: pan-y;
   }
 }
 

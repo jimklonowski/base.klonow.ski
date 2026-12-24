@@ -19,6 +19,11 @@ const TUI_LABEL = 'text-label font-medium tracking-[0.14em] uppercase text-faint
 const TITLE = 'text-prose font-medium'
 const DESCRIPTION = 'text-small'
 
+// A chart's tooltip container is transparent and unpadded: what a chart puts in its `#tooltip`
+// slot paints its own raised panel (`bg-raised border border-line-accent`), so the panel is as
+// wide as its rows and no wider.
+const CHART_TOOLTIP = 'flex-col items-stretch gap-0 h-auto min-w-0 p-0 bg-transparent border-0 ring-0 shadow-none pointer-events-none'
+
 export default defineAppConfig({
   // The app's accent: one of ACCENT_IDS (shared/utils/themePresets.ts). An app sets its own in
   // its app.config.ts; the reader's dark/paper mode is not set here (useSuiteTheme).
@@ -38,6 +43,10 @@ export default defineAppConfig({
     // Notices keep Nuxt UI's tinted variants (their colors are the tokens already); only the
     // density and the type sizes change.
     alert: { slots: { root: 'p-3 gap-2.5', title: TITLE, description: `${DESCRIPTION} opacity-100`, icon: 'size-4 mt-0.5' } },
+    // Axis labels and ticks take the root's text color and font: the mark color, in the active
+    // preset's tokens. Their size is set in theme.css (`.ts-chart text`), not here: a ramp size
+    // next to a text color in one class is dropped by tailwind-merge.
+    chart: { slots: { root: 'relative w-full text-mark', tooltip: CHART_TOOLTIP } },
     // The page gutter, tighter than Nuxt UI's. Every band of a page takes it (SuiteHeader,
     // SuiteFooter, the app's own <UContainer>s), so they line up; the width is --ui-container
     // (theme.css).
