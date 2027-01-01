@@ -13,7 +13,7 @@
 import { contrast, hexToOklch, oklchToHex } from './oklch.ts'
 import type { Oklch } from './oklch.ts'
 
-export const ACCENT_IDS = ['phosphor', 'ice', 'teal', 'amber', 'indigo', 'violet', 'rose'] as const
+export const ACCENT_IDS = ['phosphor', 'ice', 'teal', 'lime', 'amber', 'indigo', 'violet', 'rose'] as const
 export type AccentId = (typeof ACCENT_IDS)[number]
 export const DEFAULT_ACCENT: AccentId = 'phosphor'
 
@@ -306,6 +306,32 @@ const TEAL_PAPER = derive({
   shadow: PAPER_SHADOW
 })
 
+/** Lime on olive-black: the yellow-green in the middle of the widest gap left on the wheel, between
+ * amber (76 degrees) and phosphor's green (162), about 42 degrees of hue from each and 39 from
+ * `warn` (81), so beside a flag it still reads as the accent. A shade lighter than the other
+ * accents: a yellow-green that is any darker turns to olive. For lightcraft.klonow.ski. Derived,
+ * not yet tuned by eye. */
+const LIME = derive({
+  id: 'lime',
+  label: 'LIME',
+  blurb: 'lime on olive-black',
+  accent: '#c0e030'
+})
+
+/** Lime on paper: a moss green picked by hand, at the dark accent's hue. The scale's 700 step,
+ * which the other paper presets take, is too light at this hue to be text on a raised panel
+ * (4.1:1; this is 4.5:1 there and 5.1:1 on the page). The surfaces, lines and text keep that step
+ * as their hue (`tint`), so the page is the one the step would have made. */
+const LIME_PAPER = derive({
+  id: 'lime-paper',
+  label: 'LIME PAPER',
+  blurb: 'moss green on paper',
+  light: true,
+  accent: '#607200',
+  tint: LIME.scale[700],
+  shadow: PAPER_SHADOW
+})
+
 /**
  * `warn` for the amber presets. The default `warn` is itself an amber (81°, the accent is 76°),
  * so beside an amber accent it would be the same color with a different meaning. It moves round
@@ -416,6 +442,7 @@ export const PRESETS: Record<AccentId, Record<ModeId, ThemePreset>> = {
   phosphor: { dark: PHOSPHOR, paper: PHOSPHOR_PAPER },
   ice: { dark: ICE, paper: ICE_PAPER },
   teal: { dark: TEAL, paper: TEAL_PAPER },
+  lime: { dark: LIME, paper: LIME_PAPER },
   amber: { dark: AMBER, paper: AMBER_PAPER },
   indigo: { dark: INDIGO, paper: INDIGO_PAPER },
   violet: { dark: VIOLET, paper: VIOLET_PAPER },

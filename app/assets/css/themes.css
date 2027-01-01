@@ -283,6 +283,99 @@
   --panel-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
+[data-accent="lime"] {
+  --color-bg: #090a07;
+  --color-raised: #11120c;
+  --color-inset: #141610;
+  --color-status: #151712;
+  --color-nav-active: #1c2011;
+  --color-row-hover: #171a10;
+  --color-line: #222519;
+  --color-line-soft: #1d2015;
+  --color-line-accent: #323723;
+  --color-line-input: #282c1d;
+  --color-line-field: #464e2e;
+  --color-line-row: #13160c;
+  --color-accent: #c0e030;
+  --color-accent-hover: #cee67f;
+  --color-accent-bg: #1d230c;
+  --color-accent-bg-hover: #282f15;
+  --color-warn: #e8b34b;
+  --color-danger: #e86a5e;
+  --color-ember: #e8834b;
+  --color-mark: #70785b;
+  --color-band: #31381d;
+  --color-band-outer: #242914;
+  --color-hi: #eef1e5;
+  --color-body: #cfd3c6;
+  --color-dim: #b4baa4;
+  --color-muted: #8c9477;
+  --color-faint: #757d5e;
+  --color-ghost: #5a6148;
+  --color-nav-idle: #7c8369;
+  --color-pupil: #090a07;
+  --color-glint: #eef1e5;
+  --color-phosphor-50: #f6fce8;
+  --color-phosphor-100: #ebfac5;
+  --color-phosphor-200: #dcf19d;
+  --color-phosphor-300: #d1ea81;
+  --color-phosphor-400: #c0e030;
+  --color-phosphor-500: #a9c622;
+  --color-phosphor-600: #879f19;
+  --color-phosphor-700: #67791b;
+  --color-phosphor-800: #4d5a17;
+  --color-phosphor-900: #3e4914;
+  --color-phosphor-950: #202607;
+  --panel-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-mode="paper"][data-accent="lime"],
+[data-mode="paper"] [data-accent="lime"] {
+  --color-bg: #f8f9f6;
+  --color-raised: #ebece7;
+  --color-inset: #f0f2ed;
+  --color-status: #f3f4f0;
+  --color-nav-active: #d8dcd0;
+  --color-row-hover: #e1e4db;
+  --color-line: #d1d4ca;
+  --color-line-soft: #d8dad1;
+  --color-line-accent: #bbc0b1;
+  --color-line-input: #c8ccc0;
+  --color-line-field: #a0a691;
+  --color-line-row: #e6e9e0;
+  --color-accent: #607200;
+  --color-accent-hover: #1c2300;
+  --color-accent-bg: #d5dbc8;
+  --color-accent-bg-hover: #c5cbb7;
+  --color-warn: #966c08;
+  --color-danger: #c0463d;
+  --color-ember: #b55515;
+  --color-mark: #707564;
+  --color-band: #bac0ac;
+  --color-band-outer: #ccd1c0;
+  --color-hi: #0c0d09;
+  --color-body: #24251f;
+  --color-dim: #383b2f;
+  --color-muted: #575b4b;
+  --color-faint: #6a6f5c;
+  --color-ghost: #888c7c;
+  --color-nav-idle: #65695a;
+  --color-pupil: #0c0d09;
+  --color-glint: #f8f9f6;
+  --color-phosphor-50: #f7fbee;
+  --color-phosphor-100: #dbe4c3;
+  --color-phosphor-200: #afbd89;
+  --color-phosphor-300: #8d9c5f;
+  --color-phosphor-400: #607200;
+  --color-phosphor-500: #576802;
+  --color-phosphor-600: #4a580b;
+  --color-phosphor-700: #3e4914;
+  --color-phosphor-800: #333c16;
+  --color-phosphor-900: #2d3416;
+  --color-phosphor-950: #212513;
+  --panel-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
 [data-accent="amber"] {
   --color-bg: #0b0907;
   --color-raised: #14110c;
@@ -810,6 +903,53 @@ html[data-scale="xl"] {
     --color-phosphor-800: #1e3f40;
     --color-phosphor-900: #1c3638;
     --color-phosphor-950: #162627;
+    --panel-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  html[data-mode][data-accent="lime"],
+  html[data-mode] [data-accent="lime"] {
+    --color-bg: #ffffff;
+    --color-raised: #ebece7;
+    --color-inset: #f0f2ed;
+    --color-status: #f3f4f0;
+    --color-nav-active: #d8dcd0;
+    --color-row-hover: #e1e4db;
+    --color-line: #d1d4ca;
+    --color-line-soft: #d8dad1;
+    --color-line-accent: #bbc0b1;
+    --color-line-input: #c8ccc0;
+    --color-line-field: #a0a691;
+    --color-line-row: #e6e9e0;
+    --color-accent: #607200;
+    --color-accent-hover: #1c2300;
+    --color-accent-bg: #d5dbc8;
+    --color-accent-bg-hover: #c5cbb7;
+    --color-warn: #966c08;
+    --color-danger: #c0463d;
+    --color-ember: #b55515;
+    --color-mark: #707564;
+    --color-band: #bac0ac;
+    --color-band-outer: #ccd1c0;
+    --color-hi: #0c0d09;
+    --color-body: #24251f;
+    --color-dim: #383b2f;
+    --color-muted: #575b4b;
+    --color-faint: #6a6f5c;
+    --color-ghost: #888c7c;
+    --color-nav-idle: #65695a;
+    --color-pupil: #0c0d09;
+    --color-glint: #f8f9f6;
+    --color-phosphor-50: #f7fbee;
+    --color-phosphor-100: #dbe4c3;
+    --color-phosphor-200: #afbd89;
+    --color-phosphor-300: #8d9c5f;
+    --color-phosphor-400: #607200;
+    --color-phosphor-500: #576802;
+    --color-phosphor-600: #4a580b;
+    --color-phosphor-700: #3e4914;
+    --color-phosphor-800: #333c16;
+    --color-phosphor-900: #2d3416;
+    --color-phosphor-950: #212513;
     --panel-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
   }
 
