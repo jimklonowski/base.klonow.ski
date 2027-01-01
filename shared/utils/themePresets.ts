@@ -13,7 +13,7 @@
 import { contrast, hexToOklch, oklchToHex } from './oklch.ts'
 import type { Oklch } from './oklch.ts'
 
-export const ACCENT_IDS = ['phosphor', 'ice', 'amber', 'indigo', 'violet', 'rose'] as const
+export const ACCENT_IDS = ['phosphor', 'ice', 'teal', 'amber', 'indigo', 'violet', 'rose'] as const
 export type AccentId = (typeof ACCENT_IDS)[number]
 export const DEFAULT_ACCENT: AccentId = 'phosphor'
 
@@ -286,6 +286,26 @@ const ICE_PAPER = derive({
   shadow: PAPER_SHADOW
 })
 
+/** Teal on blue-green black: halfway round from phosphor's green (162 degrees) to ice's blue (238),
+ * 38 degrees of hue from each, and as light as both. For vector.klonow.ski. Derived, not yet tuned
+ * by eye. */
+const TEAL = derive({
+  id: 'teal',
+  label: 'TEAL',
+  blurb: 'teal on blue-green black',
+  accent: '#3ae0e8'
+})
+
+/** Teal on paper: the same step of the teal scale that phosphor's paper accent is of its own. */
+const TEAL_PAPER = derive({
+  id: 'teal-paper',
+  label: 'TEAL PAPER',
+  blurb: 'teal on paper',
+  light: true,
+  accent: TEAL.scale[700],
+  shadow: PAPER_SHADOW
+})
+
 /**
  * `warn` for the amber presets. The default `warn` is itself an amber (81°, the accent is 76°),
  * so beside an amber accent it would be the same color with a different meaning. It moves round
@@ -395,6 +415,7 @@ const ROSE_PAPER = derive({
 export const PRESETS: Record<AccentId, Record<ModeId, ThemePreset>> = {
   phosphor: { dark: PHOSPHOR, paper: PHOSPHOR_PAPER },
   ice: { dark: ICE, paper: ICE_PAPER },
+  teal: { dark: TEAL, paper: TEAL_PAPER },
   amber: { dark: AMBER, paper: AMBER_PAPER },
   indigo: { dark: INDIGO, paper: INDIGO_PAPER },
   violet: { dark: VIOLET, paper: VIOLET_PAPER },
