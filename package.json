@@ -1,6 +1,6 @@
 {
   "name": "@klonowski/base",
-  "version": "2026.12.29",
+  "version": "2026.12.31",
   "description": "The Nuxt layer every klonow.ski app extends: the terminal theme, the shell components, and the Cloudflare Workers setup.",
   "author": "Jim Klonowski <jim@jimklonowski.com>",
   "private": true,
@@ -50,10 +50,10 @@
     "eslint": "^10.17.0",
     "fontkit": "3.1.1",
     "nuxt": "4.7.1",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "typescript": "^6.0.3",
     "vue": "3.5.47",
     "vue-tsc": "^3.4.5"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.31.0"
 }
