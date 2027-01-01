@@ -23,7 +23,7 @@ test('a card wears the colors of its accent and mode', () => {
     }
     assert.equal(suiteColors(accent)('bg'), PRESETS[accent].dark.tokens.bg, 'dark when no mode is named')
   }
-  assert.throws(() => suiteColors('teal'), /No dark preset/)
+  assert.throws(() => suiteColors('plaid'), /No dark preset/)
   assert.throws(() => suiteColors('rose')('page'), /no --color-page/)
 })
 

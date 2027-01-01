@@ -118,7 +118,7 @@
       :aria-label="navLabel"
       class="border-t border-line-soft bg-status"
     >
-      <UContainer class="flex gap-1 overflow-x-auto scrollbar-none py-1.5">
+      <UContainer class="flex gap-1 overflow-x-auto overflow-y-hidden scrollbar-none py-1.5">
         <Links />
       </UContainer>
     </nav>
@@ -181,7 +181,11 @@ const slots = useSlots()
 /** The app's field or buttons: what makes the second row on a phone. */
 const hasRow = computed(() => !!(slots.default || slots.actions))
 const inlineNav = computed(() => props.navInline && !!props.nav?.length)
-const INLINE_NAV = 'order-last flex min-w-0 basis-full gap-1 overflow-x-auto scrollbar-none xl:order-4 xl:shrink-0 xl:basis-auto'
+// The links scroll sideways and never up or down. A box that scrolls one way scrolls both, and on
+// a touch screen each link's tap area (`tap`) reaches past its drawn box, above and below: with
+// nothing round it that was a few pixels to scroll by. So the box is padded to hold the areas, with
+// the same margin taken back so the bar is no taller, and the other way is shut.
+const INLINE_NAV = 'order-last -my-2 flex min-w-0 basis-full gap-1 overflow-x-auto overflow-y-hidden scrollbar-none py-2 xl:order-4 xl:shrink-0 xl:basis-auto'
 
 const host = computed(() => (props.name ? suiteHost(props.name) : SUITE_DOMAIN))
 
